@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 # The account-deletion dashboard is intentionally not part of the public site.
 Disallow: /account/
+
+Sitemap: https://adoneads.in/sitemap.xml

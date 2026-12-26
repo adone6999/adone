@@ -1,111 +1,25 @@
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete your account — AdOne</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Securely delete your AdOne account.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css">
-
-<body class="dash" data-no-cookie>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<main class="dash-main" id="main">
-  <div class="dash-card">
-    <a class="brand" href="../index.html" aria-label="AdOne home">
-      <img src="../assets/logo-mark.svg" alt="" width="30" height="30">
-      <span class="brand-name">AdOne</span>
-    </a>
-
-    <div class="step-dots" id="dots" aria-hidden="true">
-      <i class="on"></i><i></i><i></i><i></i>
-    </div>
-
-    <div class="alert err" id="alert" role="alert" hidden></div>
-
-    <!-- ───────────── Step 1: choose account type ───────────── -->
-    <section data-step="choose">
-      <h1>Delete your account</h1>
-      <p class="dash-lead">Which AdOne account do you want to delete? Sign in with your phone number and we'll remove it.</p>
-      <div class="choice">
-        <button type="button" data-app="fielders">
-          <span class="ic">S</span>
-          <span><span class="t">Space owner</span><br><span class="s">You list advertising space</span></span>
-        </button>
-        <button type="button" data-app="center">
-          <span class="ic">A</span>
-          <span><span class="t">Advertiser</span><br><span class="s">You run advertising campaigns</span></span>
-        </button>
-      </div>
-      <p class="muted text-center mt-3" style="font-size:.85rem">Wrong place? <a href="../index.html">Back to AdOne.com</a></p>
-    </section>
-
-    <!-- ───────────── Step 2: phone ───────────── -->
-    <section data-step="phone" hidden>
-      <button class="dash-back" type="button" data-back="choose">&larr; Back</button>
-      <h1>Verify it's you</h1>
-      <p class="dash-lead">Deleting your <strong data-app-label>AdOne</strong> account. Enter the phone number on the account — we'll text a 6-digit code.</p>
-      <form id="phoneForm" novalidate>
-        <div class="field">
-          <label for="phone">Phone number</label>
-          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
-          <p class="hint">Include your country code, e.g. <code>+91</code> for India.</p>
-        </div>
-        <button class="btn btn-primary btn-block btn-lg" type="submit" id="sendBtn">Send code</button>
-      </form>
-    </section>
-
-    <!-- ───────────── Step 3: OTP ───────────── -->
-    <section data-step="otp" hidden>
-      <button class="dash-back" type="button" data-back="phone">&larr; Back</button>
-      <h1>Enter the code</h1>
-      <p class="dash-lead">We sent a 6-digit code to <strong id="otpPhone"></strong>.</p>
-      <form id="otpForm" novalidate>
-        <div class="field">
-          <label for="code">6-digit code</label>
-          <input class="input code" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="••••••" required>
-        </div>
-        <button class="btn btn-primary btn-block btn-lg" type="submit" id="verifyBtn">Verify</button>
-        <p class="text-center mt-2" style="font-size:.9rem">
-          Didn't get it? <button class="resend" type="button" id="resendBtn" disabled>Resend code</button>
-          <span class="muted" id="resendTimer"></span>
-        </p>
-      </form>
-    </section>
-
-    <!-- ───────────── Step 4: confirm ───────────── -->
-    <section data-step="confirm" hidden>
-      <h1>Confirm deletion</h1>
-      <div class="summary" id="summary"></div>
-      <p style="font-weight:700;color:var(--text);margin-bottom:8px">This will permanently:</p>
-      <ul class="consequences" id="consequences"></ul>
-      <div class="callout warn">
-        <p><strong>This cannot be undone.</strong> De-identified records of completed deals may be retained for legal and tax purposes, as described in our <a href="../gdpr-compliance.html#erasure">erasure policy</a>.</p>
-      </div>
-      <div class="field">
-        <label for="confirmText">Type <strong>DELETE</strong> to confirm</label>
-        <input class="input" id="confirmText" autocomplete="off" autocapitalize="characters" placeholder="DELETE">
-      </div>
-      <button class="btn btn-danger btn-block btn-lg" type="button" id="deleteBtn" disabled>Permanently delete my account</button>
-      <button class="btn btn-ghost btn-block mt-2" type="button" data-back="choose">Cancel</button>
-    </section>
-
-    <!-- ───────────── Step 5: done ───────────── -->
-    <section data-step="done" hidden>
-      <div class="text-center">
-        <div class="ic" style="width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--ok-bg)">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--ok)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
-        </div>
-        <h1>Account deleted</h1>
-        <p class="dash-lead" id="doneMsg">Your account and personal details have been removed.</p>
-        <a class="btn btn-primary btn-lg" href="../index.html">Back to AdOne.com</a>
-      </div>
-    </section>
-  </div>
-</main>
-
-<div class="dash-foot">
-  Need help? <a href="../contact.html">Contact us</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr-compliance.html#erasure">How deletion works</a>
-</div>
-
-<script src="../assets/config.js"></script>
-<script src="../assets/delete.js"></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3b24" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Delete your account · AdOne</title>
+    <meta name="description" content="Securely delete your AdOne account." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AdOne" />
+    <meta property="og:title" content="Delete your account · AdOne" />
+    <meta property="og:description" content="Securely delete your AdOne account." />
+    <meta property="og:image" content="https://adoneads.in/og-image.png" />
+    <meta property="og:url" content="https://adoneads.in/account/delete" />
+    <link rel="canonical" href="https://adoneads.in/account/delete" />
+    <meta name="robots" content="noindex, nofollow" />
+    <script type="module" crossorigin src="/static/index-DuiILMc-.js"></script>
+    <link rel="stylesheet" crossorigin href="/static/index-CB_MH3q7.css">
+  </head>
+  <body>
+    <div id="root" data-rendered="/account/delete"><link rel="preload" as="image" href="/static/adone-mark-MGfkMVjb.png"/><main id="main"><div class="flex min-h-dvh flex-col bg-surface"><div class="container-page flex h-16 items-center"><a aria-label="AdOne home" class="flex shrink-0 items-center gap-2" href="/" data-discover="true"><img src="/static/adone-mark-MGfkMVjb.png" alt="" width="32" height="32" class="h-8 w-8"/><span class="text-[1.2rem] font-bold tracking-tight text-ink">AdOne</span></a></div><div class="flex flex-1 items-start justify-center px-4 pt-6 pb-16 sm:pt-12"><div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8"><div class="mb-7 flex gap-1.5" aria-hidden="true"><span class="h-1 flex-1 rounded-full bg-forest-600"></span><span class="h-1 flex-1 rounded-full bg-line"></span><span class="h-1 flex-1 rounded-full bg-line"></span><span class="h-1 flex-1 rounded-full bg-line"></span></div><h1 class="text-2xl font-semibold tracking-tight">Delete your account</h1><p class="mt-2 text-[0.95rem] text-mute">Which AdOne account do you want to delete? You’ll verify it’s you first.</p><div class="mt-6 grid gap-3"><button type="button" class="flex items-center gap-4 rounded-xl p-4 text-left ring-1 ring-line transition hover:bg-surface hover:ring-forest-200"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-forest-50 text-forest-700"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building-complex lucide-building-2 h-5 w-5" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg></span><span><span class="block font-semibold text-ink">Space owner</span><span class="block text-sm text-mute">You list advertising space in AdOne Fielder</span></span></button><button type="button" class="flex items-center gap-4 rounded-xl p-4 text-left ring-1 ring-line transition hover:bg-surface hover:ring-forest-200"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-forest-50 text-forest-700"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-megaphone h-5 w-5" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"></path><path d="M8 6v8"></path></svg></span><span><span class="block font-semibold text-ink">Advertiser</span><span class="block text-sm text-mute">You run campaigns with AdOne Center</span></span></button></div><p class="mt-6 text-center text-sm text-mute">Wrong place?<!-- --> <a class="font-medium text-forest-700 hover:underline" href="/" data-discover="true">Back to AdOne</a></p></div></div><p class="pb-8 text-center text-sm text-mute">Need help? <a class="font-medium text-forest-700 hover:underline" href="/contact" data-discover="true">Contact us</a> ·<!-- --> <a class="font-medium text-forest-700 hover:underline" href="/privacy-policy" data-discover="true">Privacy</a> ·<!-- --> <a class="font-medium text-forest-700 hover:underline" href="/gdpr-compliance#erasure" data-discover="true">How deletion works</a></p></div></main></div>
+  </body>
+</html>
